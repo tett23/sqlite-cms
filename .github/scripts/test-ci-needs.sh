@@ -21,10 +21,13 @@ expect() {
   fi
 }
 
-expect false false "文書だけ" docs/adr/0001-a.md README.md DEVELOPMENT.md
-expect false false "hook と adr.yml だけ" .githooks/pre-commit .github/workflows/adr.yml .github/workflows/release.yml
-expect false false "このスクリプトだけ" .github/scripts/ci-needs.sh
-expect false false "そのほかの開発の手順" .claude/launch.json .gitignore LICENSE
+expect false false "文書だけ" docs/adr/0001-a.md README.md DEVELOPMENT.md CONTRIBUTING.rst
+expect false false "標準の調査・監査・計測記録" docs/research/topic.md docs/audits/report.md docs/benchmarks/results.md
+expect true true "workflow だけ" .github/workflows/adr.yml
+expect true true "CI スクリプトだけ" .github/scripts/ci-needs.sh
+expect true true "設定と文書" .claude/launch.json .gitignore LICENSE README.md
+expect true true "未分類の文書" docs/fixtures/sample.md
+expect true true "予算" docs/budgets.md
 expect true false "テストだけ" web/src/a.test.ts web/src/render/A.test.tsx cli/tests/cli.rs web/scripts/cdp.test.mjs
 expect true false "テストと文書" web/src/a.test.ts docs/specifications.md
 expect true true "SPA の本体" web/src/a.ts

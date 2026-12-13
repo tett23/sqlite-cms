@@ -564,3 +564,7 @@ git config core.hooksPath .githooks
 [MIT](LICENSE)。
 
 `example/` の記事の文章は、見本のサイトのフッターに書いたとおり CC0 1.0 とする。
+
+## 文書変更時の CI
+
+[CI](.github/workflows/ci.yml) は、README、CONTRIBUTING、調査などの文書だけを更新したときにビルドとテストを省く。差分と ADR・記録の検査は続ける。

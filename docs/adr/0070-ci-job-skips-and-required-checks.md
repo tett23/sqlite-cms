@@ -1,6 +1,6 @@
 # ADR 0070: 表示に関わらない変更ではブラウザの検査を飛ばし、検査の通過をマージの条件にする
 
-Status: accepted
+Status: superseded [{"part":"要るかの決め方","by":["docs/adr/0080-docs-only-ci.md"]}]
 
 ## 文脈
 

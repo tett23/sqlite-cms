@@ -207,12 +207,12 @@ cargo run -- serve example
 3 から 5 は、`test` が作った `target/debug/sqlite-cms` を Artifact で受け取り、別々の機械（`browser` のジョブ）で並行して行う（[ADR 0052](docs/adr/0052-ブラウザの検査の並行化.md)）。どれかが失敗しても、ほかの検査は最後まで行う。
 ADR の検査（`.github/workflows/adr.yml`）は別のワークフローで、すべての変更で動く（[ADR 0064](docs/adr/0064-align-adr-conventions-with-global-rules.md)）。
 
-表示に関わらない変更では、ジョブを飛ばす（[ADR 0070](docs/adr/0070-ci-job-skips-and-required-checks.md)）。
+表示に関わらない変更では、ジョブを飛ばす（[ADR 0070](docs/adr/0070-ci-job-skips-and-required-checks.md)、[ADR 0080](docs/adr/0080-docs-only-ci.md)）。
 最初の `changes` のジョブが、変わったファイル（PR では元との分かれ目から、`main` への push では push の前から）を `.github/scripts/ci-needs.sh` で調べる。
 
 | 変わったファイル | `test` | `browser`（E2E、Lighthouse、Core Web Vitals） |
 |---|---|---|
-| 文書と開発の手順だけ（`docs/`、`README.md`、`DEVELOPMENT.md`、`.githooks/`、`adr.yml`、`release.yml`、`.github/scripts/`、`.claude/`、`.gitignore`、`LICENSE`） | 飛ばす | 飛ばす |
+| 確認済みの文書だけ（README、CONTRIBUTING、`DEVELOPMENT.md`、調査・ADR・記録など） | 飛ばす | 飛ばす |
 | テスト（`web/src/**/*.test.ts(x)`、`web/scripts/*.test.mjs`、`cli/tests/`）と上のものだけ | 動かす | 飛ばす |
 | それ以外（`cli/src/` は、Rust の単体テストが本体と同じファイルにあるので、こちら） | 動かす | 動かす |
 
