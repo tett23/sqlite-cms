@@ -257,6 +257,7 @@ API トークンに要る権限は、アカウントの「Workers スクリプ�
 
 [0063](adr/0063-loose-list-paragraph-spacing.md) より前の ADR は、日本語のファイル名と、`## 状態` の節の古い形で書いてある（[ADR 0064](adr/0064-align-adr-conventions-with-global-rules.md)）。
 コミットした ADR は、ステータスの行のほかは書き換えられない（adr-guard が拒む。ステータスの行の変更と、ステータスの行がなかった ADR への追加は `--allow-status` で許す。[ADR 0069](adr/0069-adr-guard-0-5-and-allow-status.md)、[0072](adr/0072-adr-guard-0-8-and-status-lines.md)）ので、名前も形もそのまま残す。
+CI は adr-guard v0.14.0 で ADR を検査する（[ADR 0079](adr/0079-update-adr-guard-to-v0.14.0.md)）。
 ADR はステータスの行をちょうど 1 つ持たなければならない（adr-guard 0.7.0 から）ので、古い形の ADR にも、題名の行の次にステータスの行を足した（[ADR 0072](adr/0072-adr-guard-0-8-and-status-lines.md)）。
 ステータスの行は、ほかの ADR と同じく、行頭が `Status:` の新しい形に移した（[ADR 0078](adr/0078-adr-guard-0-13-1-and-canonical-status-lines.md)）。
 今のステータスは、この行にある。状態の節は書いたときのまま残っていて、書き方が今のステータスと違うものは、次のとおりに読む。

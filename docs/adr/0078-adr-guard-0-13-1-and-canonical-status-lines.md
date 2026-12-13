@@ -1,6 +1,6 @@
 # ADR 0078: adr-guard を 0.13.1 に上げ、ADR のステータスの行を新しい形に移す
 
-Status: accepted
+Status: superseded [{"part":"版","by":["docs/adr/0079-update-adr-guard-to-v0.14.0.md"]}]
 
 ## 文脈
 

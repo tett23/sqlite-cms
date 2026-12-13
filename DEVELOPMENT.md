@@ -62,7 +62,7 @@ adr-guard（下記）が、コミットした ADR の名前の変更と、`Statu
 古い形の ADR にも、題名の行の次にステータスの行を足してあり、今のステータスはこの行にある（[ADR 0072](docs/adr/0072-adr-guard-0-8-and-status-lines.md)）。ステータスの行は、ほかの ADR と同じく `Status:` の形に移した（[ADR 0078](docs/adr/0078-adr-guard-0-13-1-and-canonical-status-lines.md)）。
 状態の節は書いたときのままなので、今と合わないもの（[0038](docs/adr/0038-表示の速さの改善.md) から [0062](docs/adr/0062-開発サーバーのDBの書き出し直し.md) の「提案。」）がある。読み方は `docs/specifications.md` の「古い形の ADR」にある。
 
-コミットした ADR の書き換えは、[adr-guard](https://github.com/tett23/adr-guard)（v0.13.1）で止める（[ADR 0064](docs/adr/0064-align-adr-conventions-with-global-rules.md)、[0068](docs/adr/0068-adr-guard-0-4-and-adr-links.md)、[0069](docs/adr/0069-adr-guard-0-5-and-allow-status.md)、[0072](docs/adr/0072-adr-guard-0-8-and-status-lines.md)、[0073](docs/adr/0073-adr-guard-0-8-1-and-directory-name-variants.md)、[0075](docs/adr/0075-adr-guard-0-8-2-and-link-only-changes.md)、[0076](docs/adr/0076-adr-guard-0-8-3-and-accepted-not-implemented-status.md)、[0077](docs/adr/0077-adr-guard-0-10-0-and-duplicate-adr-numbers.md)、[0078](docs/adr/0078-adr-guard-0-13-1-and-canonical-status-lines.md)）。
+コミットした ADR の書き換えは、[adr-guard](https://github.com/tett23/adr-guard)（v0.14.0）で止める（[ADR 0064](docs/adr/0064-align-adr-conventions-with-global-rules.md)、[0068](docs/adr/0068-adr-guard-0-4-and-adr-links.md)、[0069](docs/adr/0069-adr-guard-0-5-and-allow-status.md)、[0072](docs/adr/0072-adr-guard-0-8-and-status-lines.md)、[0073](docs/adr/0073-adr-guard-0-8-1-and-directory-name-variants.md)、[0075](docs/adr/0075-adr-guard-0-8-2-and-link-only-changes.md)、[0076](docs/adr/0076-adr-guard-0-8-3-and-accepted-not-implemented-status.md)、[0077](docs/adr/0077-adr-guard-0-10-0-and-duplicate-adr-numbers.md)、[0078](docs/adr/0078-adr-guard-0-13-1-and-canonical-status-lines.md)、[ADR 0079](docs/adr/0079-update-adr-guard-to-v0.14.0.md)）。
 adr-guard は、コミットした ADR の変更、削除、名前の変更を、すべて違反とする。
 新しい ADR を足すことと、まだコミットしていない ADR の編集はよい。
 ただし、`Status:` で始まる行の、許される状態遷移の変更と、旧形式（`ステータス:` で始まる行）から新形式への書き換えと、ステータスの行がなかった ADR への 1 行の追加（`--allow-status`）と、リンクだけの変更（ADR の参照などのリンクを付ける、外す、リンク先を変える、リンクの参照定義の行を変える。リンクのテキスト、画像の追加と削除、自動リンクや本文の URL の変更は許さない。`--allow-links`）は許す。
@@ -83,7 +83,7 @@ ADR は、行頭が `Status:` のステータスの行を、ちょうど 1 つ�
 adr-guard がないと、pre-commit フックがコマンドを見つけられず、コミットできない。
 
 ```sh
-cargo install --git https://github.com/tett23/adr-guard --tag v0.13.1
+cargo install --git https://github.com/tett23/adr-guard --tag v0.14.0
 git config core.hooksPath .githooks
 ```
 
