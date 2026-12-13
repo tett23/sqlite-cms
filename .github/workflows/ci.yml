@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   # 変わったファイルから、test と browser のジョブが要るかを決める（ADR 0070）。
-  # 文書と開発の手順だけなら、どちらも飛ばす。テストだけなら、browser を飛ばす。
+  # 確認済みの文書だけなら、どちらも飛ばす。テストだけなら、browser を飛ばす。
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -38,7 +38,14 @@ jobs:
           HEAD: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
         # 差分を取れないとき（前のコミットがない、履歴にない）は、一覧を空にして、どちらも要るとみなす。
         run: |
-          files=$(git diff --name-only "$BASE...$HEAD" 2>/dev/null) || files=""
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            BASE=$(git merge-base "$BASE" "$HEAD") || BASE=
+          fi
+          files=
+          if [[ -n "$BASE" ]] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git diff --check "$BASE" "$HEAD"
+            files=$(git diff --no-renames --name-only "$BASE" "$HEAD" --)
+          fi
           echo "変わったファイル:"
           printf '%s\n' "$files"
           echo "test=$(printf '%s\n' "$files" | sh .github/scripts/ci-needs.sh test)" >> "$GITHUB_OUTPUT"

@@ -18,8 +18,11 @@ while IFS= read -r file; do
   [ -n "$file" ] || continue
   seen=true
   case "$file" in
-    # 動かさなくてよいもの（表示にもテストにも関わらない）。
-    docs/* | README.md | DEVELOPMENT.md | .githooks/* | .github/workflows/adr.yml | .github/workflows/release.yml | .github/scripts/* | .claude/* | .gitignore | LICENSE)
+    # CI の入力にならないと確認した文書。
+    README | README.md | README.rst | README.adoc | README.txt | \
+    CONTRIBUTING | CONTRIBUTING.md | CONTRIBUTING.rst | CONTRIBUTING.adoc | CONTRIBUTING.txt | DEVELOPMENT.md | \
+    docs/specifications.md | docs/roadmap.md | docs/glossary.md | docs/research/*.md | docs/adr/*.md | \
+    docs/audit/*.md | docs/audits/*.md | docs/benchmark/*.md | docs/benchmarks/*.md)
       ;;
     # テスト。test は要るが、browser は要らない。Rust の単体テストは本体と同じファイルにあるので、cli/src/ は含めない。
     web/src/*.test.ts | web/src/*.test.tsx | web/scripts/*.test.mjs | cli/tests/*)
