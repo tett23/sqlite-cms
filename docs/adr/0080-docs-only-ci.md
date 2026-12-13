@@ -1,6 +1,6 @@
 # ADR 0080: 文書だけの変更で CI のビルドとテストを省く
 
-Status: proposed
+Status: accepted
 
 ## 文脈
 
