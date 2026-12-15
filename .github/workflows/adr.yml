@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # ステータスの行の変更と、リンクだけの変更は許し、check-range の後に、リンクのない参照と、ステータスの行がちょうど 1 つあることと、ADR の番号が重複していないこと（check-numbers）も調べる。ステータスの行の状態遷移も調べる（ADR 0068、0069、0072、0073、0075、0076、0077、0078）。
-      - uses: tett23/adr-guard@v0.14.0
+      - uses: tett23/adr-guard@v0.18.0
         with:
           allow-status: true
           allow-links: true
